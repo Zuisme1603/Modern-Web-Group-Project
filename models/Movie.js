@@ -1,0 +1,56 @@
+const mongoose = require('mongoose');
+
+// Movie collection schema linked to User via 1-to-many ownership
+const movieSchema = new mongoose.Schema({
+    name:{
+        type: String,
+        required: [true, 'Movie name is required'],
+        trim: true,
+        minlength: [1, 'Movie name cannont be empty'],
+        maxlength: [150, 'Movie name cannont exceed 150 characters']
+    },
+    description:{
+        type: String,
+        required: [true, 'Movie name is required'],
+        trim: true,
+        minlength: [10, 'Description must be at least 10 characters'],
+        maxlength: [1000, 'Description cannot exceed 1000 characters']
+    },
+    year:{
+        type: Number,
+        required: [true, 'Release year is required'],
+        min: [1888, 'Year must be 1888 or later'],
+        max: [2027, 'Year cannot be in the far future']
+    },
+    genres:{
+        type: [String],
+    required: [true, 'At least one genre is required'],
+    validate: {
+      validator: function (arr) {
+        if (Array.isArray(arr) && arr.length > 0) {
+          return true;
+        } else {
+          return false;
+        }
+      },
+      message: 'Please select at least one genre'
+    }
+    },
+    rating:{
+        type: Number,
+        required: [true, 'Rating is required'],
+        min: [0, 'Rating cannot be less than 0'],
+        max: [10, 'Rating cannot exceed 10']
+    },
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now
+    }
+})
+
+module.exports = mongoose.model('Movie', movieSchema);
