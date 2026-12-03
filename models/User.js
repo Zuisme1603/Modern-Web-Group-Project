@@ -4,8 +4,7 @@ const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema({
     username: {
         type: String,
-        require: [true, 'Email is required'],
-        unique: true,
+        required: [true, 'Username is required'],
         trim: true,
         minlength: [3, 'Username must be at least 3 Characters'],
         maxlength: [30, 'Username cannot exceed 30 characters']

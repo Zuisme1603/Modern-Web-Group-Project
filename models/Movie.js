@@ -1,17 +1,22 @@
 const mongoose = require('mongoose');
 
+//Added
+const GENRES = [
+    'Action', 'Comedy', 'Drama', 'Horror', 'Sci-Fi', 
+    'Romance', 'Thriller', 'Animation', 'Documentary'
+];
 // Movie collection schema linked to User via 1-to-many ownership
 const movieSchema = new mongoose.Schema({
     name:{
         type: String,
         required: [true, 'Movie name is required'],
         trim: true,
-        minlength: [1, 'Movie name cannont be empty'],
-        maxlength: [150, 'Movie name cannont exceed 150 characters']
+        minlength: [1, 'Movie name cannot be empty'],
+        maxlength: [150, 'Movie name cannot exceed 150 characters']
     },
     description:{
         type: String,
-        required: [true, 'Movie name is required'],
+        required: [true, 'Description is required'],
         trim: true,
         minlength: [10, 'Description must be at least 10 characters'],
         maxlength: [1000, 'Description cannot exceed 1000 characters']
@@ -20,11 +25,11 @@ const movieSchema = new mongoose.Schema({
         type: Number,
         required: [true, 'Release year is required'],
         min: [1888, 'Year must be 1888 or later'],
-        max: [2027, 'Year cannot be in the far future']
+        max: [2027, 'Year cannot be in the far future'],
+        cast: 'Enter a valid year' //Vu fixed || 
     },
     genres:{
-        type: [String],
-    required: [true, 'At least one genre is required'],
+        type: [{type: String, enum: {values: GENRES, message: 'Invalid genre'}}], //let genre has an allowed list to read
     validate: {
       validator: function (arr) {
         if (Array.isArray(arr) && arr.length > 0) {
@@ -40,7 +45,7 @@ const movieSchema = new mongoose.Schema({
         type: Number,
         required: [true, 'Rating is required'],
         min: [0, 'Rating cannot be less than 0'],
-        max: [10, 'Rating cannot exceed 10']
+        max: [10, 'Rating cannot exceed 10'],
     },
     owner: {
         type: mongoose.Schema.Types.ObjectId,
