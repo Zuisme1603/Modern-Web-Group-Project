@@ -16,7 +16,7 @@ router.get('/', (req, res) => res.redirect('/movies'));
 
 router.get('/movies', async (req, res, next) => {
     try {
-        const movies = Movie.find().populate('owner', 'username').sort({createdAt: -1}); //Sort the list in descending order, which is the latest added film will display first
+        const movies = await Movie.find().populate('owner', 'username').sort({createdAt: -1}); //Sort the list in descending order, which is the latest added film will display first
         res.render('movies/list', {movies});     
     } catch (err){
         console.log(err.message); 
@@ -25,11 +25,11 @@ router.get('/movies', async (req, res, next) => {
 }); 
 
 //Add movie (logged-in user only)
-router.get('/movies/add', requireLogin, (req, res) => {
-    res.render('movies/add', { movie: { genres: [], errors: [], genres: GENRES}})
+router.get('/movies/add', requiredLogin, (req, res) => {
+    res.render('movies/add', { movie: { genres: []}, errors: [], genres: GENRES})
 }); 
 
-router.post('/movies/add', requireLogin, async (req, res, next) => {
+router.post('/movies/add', requiredLogin, async (req, res, next) => {
     const formValues = {
         name: req.body.name, 
         description: req.body.description,
@@ -50,12 +50,12 @@ router.post('/movies/add', requireLogin, async (req, res, next) => {
 
         //Validation failed => collect the schemas error messages and show it on the interface and re-show the form
         const errors = Object.values(err.errors).map(e => e.message); 
-        res.status(400).render('/movies/add', {movie: formValues, errors, genres: GENRES}); 
+        res.status(400).render('movies/add', {movie: formValues, errors, genres: GENRES}); 
     }
 });
 
 //Detail (Anyone can access)
-router.get('/movies/detail', loadMovie, (req, res) => {
+router.get('/movies/:id', loadMovie, (req, res) => {
     res.render('movies/details', {movie: req.movie}); 
 }); 
 
