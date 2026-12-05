@@ -26,11 +26,17 @@ app.use(
     secret: process.env.SESSION_SECRET, // signs the session cookie (kept out of the code)
     resave: false,                      // don't re-save a session that did not change
     saveUninitialized: false,           // don'tScript in the page cannot read the cookie
+    cookie: {httpOnly: true}
   })
 );
 
-// Make the logged-in user available in every pug views
-
+//Makes logged-in user available in ervery pug views
+// Means when switching between pages, user don't have to re-login everytime 
+app.use((req, res, next) => {
+  res.locals.currentUserId = req.session.userId;
+  res.locals.currentUsername = req.session.username;
+  next();
+});
 
 //Routes
 app.use('/', require('./routes/users'));
@@ -39,6 +45,17 @@ app.use('/', require('./routes/movies'));
 //When no routes match the URL
 app.use((req, res) => {
   res.status(404).render('error', {message: "Page not found"}); 
+}); 
+
+//404 page handler
+app.use((req, res) => {
+  res.status(404).render('error', {message: 'Page not found'}); 
+}); 
+
+//Global error handler
+app.use((err, req, res, next) => {
+  console.log(err); 
+  res.status(500).render('error', {message: 'Something went wrong, please try again later'}); 
 }); 
 
 //Server port
