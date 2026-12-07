@@ -39,7 +39,7 @@ app.use((req, res, next) => {
 });
 
 //Routes
-//app.use('/', require('./routes/users'));
+app.use('/', require('./routes/users'));
 app.use('/', require('./routes/movies'));
 
 //When no routes match the URL
