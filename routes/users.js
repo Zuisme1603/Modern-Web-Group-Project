@@ -5,8 +5,20 @@ const User = require('../models/User');
 const router = express.Router();
 
 router.get('/register', (req, res) => {
+    function getSafeRedirect(target){
+        if(typeof target === "string" && target.startsWith('/') && !target.startsWith('//')){
+            return target; 
+        }
+        return null; 
+    }
+    
     if (req.session.userId) {
         return res.redirect('/movies');
+    }
+
+    const nextUrl = getSafeRedirect(req.query.next); 
+    if (nextUrl){
+        req.session.returnTo = nextUrl; 
     }
 
     res.render('auth/register', {

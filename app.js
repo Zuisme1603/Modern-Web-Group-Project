@@ -3,6 +3,8 @@ const path = require('path');
 const express = require('express'); 
 const mongoose = require('mongoose'); 
 const session = require('express-session'); 
+const userRouter = require('./routes/users');
+const movieRouter = require('./routes/movies'); 
 
 const app = express(); 
 
@@ -35,22 +37,25 @@ app.use(
 app.use((req, res, next) => {
   res.locals.currentUserId = req.session.userId;
   res.locals.currentUsername = req.session.username;
+  res.locals.currentUser = req.session.userId
+    ? { _id: req.session.userId, username: req.session.username }
+    : null;
   next();
 });
 
 //Routes
+
 app.use('/', require('./routes/users'));
 app.use('/', require('./routes/movies'));
+app.use('/', movieRouter);
+app.use('/', userRouter); 
+
 
 //When no routes match the URL
 app.use((req, res) => {
   res.status(404).render('error', {message: "Page not found"}); 
 }); 
 
-//404 page handler
-app.use((req, res) => {
-  res.status(404).render('error', {message: 'Page not found'}); 
-}); 
 
 //Global error handler
 app.use((err, req, res, next) => {
