@@ -1,0 +1,27 @@
+extends ../layout
+
+block content
+  .page-header
+    h1 Log In
+
+  if errors && errors.length
+    .alert.alert-error(role="alert")
+      ul
+        each error in errors
+          li= error
+
+  form.auth-form(action="/login", method="POST")
+    .form-group
+      label(for="email") Email
+      input#email(type="email", name="email", autocomplete="email", required)
+
+    .form-group
+      label(for="password") Password
+      input#password(type="password", name="password", autocomplete="current-password", required)
+
+    .form-actions
+      button.btn.btn-primary(type="submit") Log In
+
+  p.auth-switch
+    | Don't have an account?
+    a(href="/register")  Register

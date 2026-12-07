@@ -1,0 +1,35 @@
+extends ../layout
+
+block content
+  .page-header
+    h1 Create an Account
+
+  if errors && errors.length
+    .alert.alert-error(role="alert")
+      ul
+        each error in errors
+          li= error
+
+  form.auth-form(action="/register", method="POST")
+    .form-group
+      label(for="username") Username
+      input#username(type="text", name="username", value=values.username || "", autocomplete="username", minlength="3", maxlength="30", required)
+
+    .form-group
+      label(for="email") Email
+      input#email(type="email", name="email", value=values.email || "", autocomplete="email", required)
+
+    .form-group
+      label(for="password") Password (at least 8 characters)
+      input#password(type="password", name="password", autocomplete="new-password", minlength="8", maxlength="72", required)
+
+    .form-group
+      label(for="passwordConfirm") Confirm Password
+      input#passwordConfirm(type="password", name="passwordConfirm", autocomplete="new-password", minlength="8", maxlength="72", required)
+
+    .form-actions
+      button.btn.btn-primary(type="submit") Register
+
+  p.auth-switch
+    | Already have an account?
+    a(href="/login")  Log in

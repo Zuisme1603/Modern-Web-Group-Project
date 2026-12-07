@@ -1,0 +1,39 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title= title ? `${title} | Movie Catalog` : 'Movie Catalog'
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    header.site-header
+      nav.navbar
+        a.brand(href="/movies") Movie Catalog
+        ul.nav-links
+          li
+            a(href="/movies") Movies
+          if currentUser
+            li
+              a(href="/movies/add") Add Movie
+            li.nav-user Hello, #{currentUser.username || currentUser.name || 'User'}
+            li
+              form.inline-form(action="/logout", method="POST")
+                button.btn.btn-sm(type="submit") Logout
+          else
+            li
+              a(href="/login") Login
+            li
+              a(href="/register") Register
+
+    main.container
+      if error
+        .alert.alert-error= error
+      if success
+        .alert.alert-success= success
+
+      block content
+
+    footer.site-footer
+      p &copy; #{new Date().getFullYear()} Modern Web Group Project
+
+    script(src="/js/index.js")
